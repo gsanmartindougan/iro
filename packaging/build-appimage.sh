@@ -14,9 +14,12 @@ install -Dm755 target/bionic/release/iro AppDir/usr/bin/iro
 install -Dm755 packaging/AppRun AppDir/AppRun
 install -Dm644 packaging/org.iro.palette.desktop AppDir/org.iro.palette.desktop
 install -Dm644 packaging/org.iro.palette.desktop AppDir/usr/share/applications/org.iro.palette.desktop
+install -Dm644 packaging/iro.png AppDir/iro.png
+install -Dm644 packaging/iro.png AppDir/usr/share/icons/hicolor/256x256/apps/iro.png
 install -Dm644 packaging/iro.svg AppDir/iro.svg
 install -Dm644 packaging/iro.svg AppDir/usr/share/icons/hicolor/scalable/apps/iro.svg
-ln -s iro.svg AppDir/.DirIcon
+ln -s iro.png AppDir/.DirIcon
+rm -f "IRO-${APP_VERSION}-x86_64.AppImage"
 
-docker run --rm -e ARCH=x86_64 -v "$PWD:/src" -w /src iro-builder:bionic \
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e ARCH=x86_64 -v "$PWD:/src" -w /src iro-builder:bionic \
   appimagetool --no-appstream /src/AppDir "/src/IRO-${APP_VERSION}-x86_64.AppImage"
