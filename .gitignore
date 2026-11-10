@@ -1,0 +1,5 @@
+/target/
+/AppDir/
+/*.AppImage
+/build/
+/appimage-builder-cache/
