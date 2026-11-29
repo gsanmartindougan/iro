@@ -1,9 +1,9 @@
 [package]
 name = "iro"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 
 [dependencies]
-iced = { version = "0.14", default-features = false, features = ["tiny-skia", "thread-pool", "x11", "wayland"] }
+iced = { version = "0.14", default-features = false, features = ["tiny-skia", "wgpu", "thread-pool", "x11", "wayland", "advanced"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

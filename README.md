@@ -18,4 +18,4 @@ Requiere Docker. El script compila en Ubuntu 18.04 (glibc 2.27) y empaqueta sin 
 ./packaging/build-appimage.sh
 ```
 
-El artefacto queda como `IRO-0.1.0-x86_64.AppImage`.
+El artefacto queda como `IRO-0.1.1-x86_64.AppImage`.
